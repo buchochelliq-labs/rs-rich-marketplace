@@ -1,6 +1,6 @@
 # rab, the Release Asset Bundle (installed copy)
 
-Installed from buchochelliq-labs/release-asset-bundle v2.3.0-5-g1e05069 (1e050697314b) by
+Installed from buchochelliq-labs/release-asset-bundle v2.3.0-9-gd478d2e (d478d2e5df24) by
 `release.py install`. Do not edit these files: CI checks them against
 manifest.json (`python3 .github/rab/scripts/release.py vendored`).
 To update, install again from a newer checkout of the kit:
