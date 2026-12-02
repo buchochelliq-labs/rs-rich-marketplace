@@ -37,6 +37,7 @@ rich plugin install textcase       # shows tier, permissions, capabilities; asks
 | `scripts/` | The index builder, the pull request's artifact check, `add_crate_version.py`, and the release, stats and discussion scripts the workflows run. |
 | `schemas/stats.schema.json` | The schema of `stats.json` on the `stats` branch. |
 | `site/` | The web site's search page, its script, styles and fonts. `pages.yml` deploys it (to Cloudflare and GitHub Pages, as `rab.yml` declares) with the signed index, its signature, `keys/` and the listings the index signed (`scripts/build_site.py`); `site-check.yml` tests it in a browser (`scripts/check_site.mjs`). |
+| `rab.yml`, `.github/rab/` | The site's deployment descriptor (see [Deploying](#deploying)) and the installed [rab](https://github.com/buchochelliq-labs/release-asset-bundle) kit that deploys it; `.github/rab/` is not edited by hand. |
 
 Four kinds are listed: a `wasm-plugin`, a `micro-pack` and a `theme`
 install with `rich plugin install`; a `crate` is listed only, and `install`
@@ -216,7 +217,8 @@ post are counted, once a night.
    **GitHub Actions**. Then run **Pages** once by hand (Actions > Pages >
    Run workflow); after that it runs on every push to main that changes
    `site/`, the index, its signature or `keys/`, the signer's commits
-   included.
+   included, and after every "Sign the index" run. Cloudflare's setup is
+   under [Deploying](#deploying).
 
 GitHub pauses scheduled workflows in a repository with no activity for 60
 days; re-enable "Stats" under Actions if that happens.
