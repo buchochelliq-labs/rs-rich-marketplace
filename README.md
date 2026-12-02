@@ -237,7 +237,7 @@ each host needs.
 |---|---|
 | `/index.json`, `/index.json.minisig` | 60 s |
 | `/keys/*` | 300 s |
-| `/packages/*.json` | a year, immutable (a listed version never changes) |
+| `/packages/*.json` | 60 s (a listing changes when a version is added or yanked) |
 | the pages, `/assets/*.js`, `/assets/*.css` | 60 s |
 
 Every path gets the page's own `Content-Security-Policy` and
