@@ -36,7 +36,7 @@ rich plugin install textcase       # shows tier, permissions, capabilities; asks
 | `artifacts/ID/ID-VERSION.EXT` | Files this repository hosts itself (the official WASM plugins, micro packs and themes). Each version since the themes is served as a release asset, `https://github.com/buchochelliq-labs/rs-rich-marketplace/releases/download/ID-vVERSION/ID-VERSION.EXT`, one release per version; the first ones keep their `https://raw.githubusercontent.com/buchochelliq-labs/rs-rich-marketplace/main/artifacts/...` URLs, since a listed version never changes. Never edited once listed. |
 | `scripts/` | The index builder, the pull request's artifact check, `add_crate_version.py`, and the release, stats and discussion scripts the workflows run. |
 | `schemas/stats.schema.json` | The schema of `stats.json` on the `stats` branch. |
-| `site/` | The web site's search page, its script, styles and fonts. `pages.yml` publishes it with the signed index, its signature, `keys/` and the listings the index signed (`scripts/build_site.py`); `site-check.yml` tests it in a browser (`scripts/check_site.mjs`). |
+| `site/` | The web site's search page, its script, styles and fonts. `pages.yml` deploys it (to Cloudflare and GitHub Pages, as `rab.yml` declares) with the signed index, its signature, `keys/` and the listings the index signed (`scripts/build_site.py`); `site-check.yml` tests it in a browser (`scripts/check_site.mjs`). |
 
 Four kinds are listed: a `wasm-plugin`, a `micro-pack` and a `theme`
 install with `rich plugin install`; a `crate` is listed only, and `install`
@@ -220,6 +220,79 @@ post are counted, once a night.
 
 GitHub pauses scheduled workflows in a repository with no activity for 60
 days; re-enable "Stats" under Actions if that happens.
+
+### Deploying
+
+The web site is declared once, in [`rab.yml`](rab.yml)'s `sites:`, in terms
+that name no host: what is built (`_site`, written by
+`scripts/build_site.py`), how long each path may be cached, the response
+headers, the files to check after a deploy, and the hosts it goes to. The
+[rab](https://github.com/buchochelliq-labs/release-asset-bundle) kit in
+`.github/rab/` (its `docs/sites.md` has the details) turns that into what
+each host needs.
+
+| Path | Cache |
+|---|---|
+| `/index.json`, `/index.json.minisig` | 60 s |
+| `/keys/*` | 300 s |
+| `/packages/*.json` | a year, immutable (a listed version never changes) |
+| the pages, `/assets/*.js`, `/assets/*.css` | 60 s |
+
+Every path gets the page's own `Content-Security-Policy` and
+`Referrer-Policy: no-referrer` (the same as its `<meta>` tags; the script
+tests fail if they drift apart) and `X-Content-Type-Options: nosniff`.
+
+The targets:
+
+- **Cloudflare**, the primary host: an assets-only Worker,
+  `rs-rich-marketplace`, served at https://marketplace.buchochelliq-labs.com/.
+- **GitHub Pages**, a mirror: https://buchochelliq-labs.github.io/rs-rich-marketplace/.
+  Pages ignores the cache and header rules (it caches for ten minutes; the
+  page's `<meta>` policy still applies).
+
+`.github/workflows/pages.yml` builds the site once and deploys the same bytes
+to each target with rab's `deploy-site` action, which then fetches
+`index.json` and its signature back and fails if the host does not serve
+what was built. It runs on a push to main that changes the site, the index,
+its signature, `keys/` or the deployment; after every successful "Sign the
+index" run, so the served index is never older than the committed one; and by
+hand.
+
+**Adding another host** is a target in `rab.yml`, not a new descriptor: add
+`- kind: <kind>` with that kind's fields under `targets:` (rab's
+`docs/sites.md` lists the kinds), and a deploy job in `pages.yml` that
+downloads the `site-marketplace` artifact and runs `./.github/rab/deploy-site`
+with `target: <its name>`, in its own protected environment with only its
+own credentials. A kind rab does not have yet is added to rab (its
+`docs/sites.md`, "Adding a host"), then reinstalled here.
+
+`python3 .github/rab/scripts/release.py check` validates `rab.yml`;
+`python3 .github/rab/scripts/release.py site plan --site marketplace` shows
+what each host gets (the `_headers` and the wrangler config) without
+deploying.
+
+#### One-time setup for Cloudflare
+
+1. **DNS.** The `buchochelliq-labs.com` zone must be on the Cloudflare
+   account that will own the Worker. Nothing else: the first deploy creates
+   the Worker, and its Custom Domain creates the DNS record for
+   `marketplace.buchochelliq-labs.com` and its certificate (there must be no
+   other record for that name).
+2. **An API token.** My Profile > API Tokens > Create Token > Create Custom
+   Token, limited to that one account and zone, with an expiry you will
+   renew (never the Global API Key):
+   - *Account > Workers Scripts > Edit*;
+   - *Zone > Workers Routes > Edit*, for `buchochelliq-labs.com` (the
+     Custom Domain needs it). If a first deploy is refused creating the
+     domain's DNS record, add *Zone > DNS > Edit* for the same zone.
+3. **GitHub.** Settings > Environments > New environment
+   `marketplace-deploy`; limit it to the `main` branch (and add a required
+   reviewer if a person should approve each deploy), and add the
+   environment secrets `CLOUDFLARE_API_TOKEN` (the token) and
+   `CLOUDFLARE_ACCOUNT_ID` (the account's ID, on the account's home page).
+   Until both exist, the Cloudflare job says so and skips; Pages deploys as
+   before.
+4. Run **Pages** once by hand (Actions > Pages > Run workflow).
 
 ### Day to day
 
