@@ -164,6 +164,19 @@ python3 scripts/add_crate_version.py packages/dot.json 0.0.6
 python3 scripts/add_crate_version.py packages/lumis.json 0.0.7
 ```
 
+**What a crate needs of the plugin API.** A crate's listing is written in
+listing schema 2, whose `requires.plugin_api` is a Cargo version
+requirement on rs-rich-plugin-api (`^0.1.0`); the host matches it against
+the rs-rich-plugin-api it is built with. `scripts/add_crate_version.py
+packages/ID.json VERSION` works it out from the crate's own dependency on
+rs-rich-plugin-api in crates.io's index, never from the version listed
+before, and refuses a crate with no such dependency. A listing still in
+schema 1 is moved to 2 the first time a version is added, each listed
+version's integer becoming the versions it stood for (1 is `^0.0`, 2 is
+`^0.1`). Every other kind's listing stays in schema 1, which every `rich`
+reads; a `rich` older than schema 2 leaves a crate's schema 2 listing out
+of `rich plugin search` with a warning.
+
 ## Downloads, ratings and reviews
 
 Every night (and by hand), `stats.yml` writes `stats.json` to the `stats`
