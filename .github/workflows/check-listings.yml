@@ -43,9 +43,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # As sign-index.yml: rs-rich-cli's release-0.0.24 commit unless the variable
-  # names another.
-  RS_RICH_CLI_REF: ${{ vars.RS_RICH_CLI_REF || 'c2d65880a1e6416fac548ef362fe578b2db7cd76' }}
+  # As sign-index.yml: rs-rich-cli's #978 merge (listing schema 2) unless the
+  # variable names another.
+  RS_RICH_CLI_REF: ${{ vars.RS_RICH_CLI_REF || '6cd429e487c3e5090cc3a2130ee373d858a4cc9a' }}
 
 jobs:
   check:

@@ -155,6 +155,8 @@
   function requiresText(requires) {
     const r = requires || {};
     if (r.abi != null) return `plugin ABI ${r.abi}`;
+    // Listing schema 2: a version requirement on rs-rich-plugin-api; schema 1: an integer.
+    if (typeof r.plugin_api === "string") return `rs-rich-plugin-api ${r.plugin_api}`;
     if (r.plugin_api != null) return `plugin API ${r.plugin_api}`;
     if (r.micro_schema != null) return `micro pack schema ${r.micro_schema}`;
     if (r.theme_format != null) return `theme format ${r.theme_format}`;
@@ -398,7 +400,7 @@
         const hash = await sha256(bytes);
         if (hash !== null && hash !== entry.sha256) throw new Error(`${id}: its SHA-256 does not match the index`);
         const listing = parse(bytes);
-        if (!listing || listing.id !== id || listing.schema_version !== 1 || !Array.isArray(listing.versions)) throw new Error(`${id}: not a listing`);
+        if (!listing || listing.id !== id || (listing.schema_version !== 1 && listing.schema_version !== 2) || !Array.isArray(listing.versions)) throw new Error(`${id}: not a listing`);
         return listing;
       }),
     );
