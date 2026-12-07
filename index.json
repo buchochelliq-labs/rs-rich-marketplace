@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "serial": 2,
-  "generated": "2026-11-01T21:57:23Z",
-  "expires": "2026-12-01T21:57:23Z",
+  "serial": 3,
+  "generated": "2026-12-07T21:26:37Z",
+  "expires": "2027-01-06T21:26:37Z",
   "listings": {
     "dev": {
       "path": "packages/dev.json",
@@ -10,7 +10,7 @@
     },
     "dot": {
       "path": "packages/dot.json",
-      "sha256": "1126da24fd6744225995d71181e79983519f1522a6d3c874575d9f79a28dea3a"
+      "sha256": "b6a7feb22d3a9df18c9daffa9a5b3f3cf5185c36d4668875548f97372c174fa6"
     },
     "dusk": {
       "path": "packages/dusk.json",
@@ -26,11 +26,11 @@
     },
     "lumis": {
       "path": "packages/lumis.json",
-      "sha256": "b0f13585b88b81d98fadca54838313c8852dfac4ae16a0e49ed021cd7580235f"
+      "sha256": "2230a2c101e598d63ab0aae6520e5a070629485d59a6962786cea607191d1682"
     },
     "mermaid": {
       "path": "packages/mermaid.json",
-      "sha256": "5e12171e0b15ada5a065d3f46769c8006393d3a09cd05d378ac3ee66978d1568"
+      "sha256": "12fe78890569f522cc4f0665564d515b5a38765315354a43cc09d1ea44444868"
     },
     "mono": {
       "path": "packages/mono.json",
