@@ -57,13 +57,12 @@ permissions:
 # and rs-rich-cli's validator is fetched at a fixed commit, not a branch.
 # Moving any of them is a reviewed change to this repository.
 env:
-  # The rs-rich-cli revision whose validator and schemas apply: the merge
-  # of rs-rich-cli #978 (listing schema 2), unless the repository variable
-  # names another. Set the variable to the release the marketplace serves
-  # (a tag, or better its commit), and move it with that release; this
-  # default moves only by a change to this file, never by a push to
-  # rs-rich-cli's main.
-  RS_RICH_CLI_REF: ${{ vars.RS_RICH_CLI_REF || '6cd429e487c3e5090cc3a2130ee373d858a4cc9a' }}
+  # The rs-rich-cli commit whose validator and schemas apply: the merge of
+  # rs-rich-cli #978 (listing schema 2). It moves only by a reviewed change
+  # to this file (and check-listings.yml), with each release the marketplace
+  # serves, never by a push to rs-rich-cli's main. There is no repository
+  # variable to override it: a hand-set one drifted from this pin once.
+  RS_RICH_CLI_REF: 6cd429e487c3e5090cc3a2130ee373d858a4cc9a
 
 jobs:
   validate:
