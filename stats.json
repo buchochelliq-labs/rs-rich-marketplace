@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T10:33:51Z",
+  "generated_at": "2026-12-27T10:41:13Z",
   "repository": "buchochelliq-labs/rs-rich-marketplace",
   "packages": {
     "dev": {
@@ -93,10 +93,10 @@
     },
     "mermaid": {
       "downloads": {
-        "total": 146,
+        "total": 148,
         "versions": {
-          "0.0.10": 29,
-          "0.0.9": 74,
+          "0.0.10": 30,
+          "0.0.9": 75,
           "0.0.8": 43
         }
       },
